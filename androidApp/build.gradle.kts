@@ -1,3 +1,4 @@
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -36,13 +37,16 @@ android {
         versionName = "1.0.1"
     }
     signingConfigs {
-        // Maxfiy qiymatlar ~/.gradle/gradle.properties da (repo'ga kirmaydi); yo'q bo'lsa release imzosiz yig'iladi.
-        project.properties["ANIMALSOUND_RELEASE_STORE_FILE"]?.let { f ->
+        // Per-project secrets: <repo>/keystore.properties (git-ignored); absent -> release stays unsigned.
+        val keystoreProps = Properties().apply {
+            rootProject.file("keystore.properties").takeIf { it.exists() }?.reader()?.use { load(it) }
+        }
+        keystoreProps.getProperty("storeFile")?.let { f ->
             create("release") {
-                storeFile = file(f as String)
-                storePassword = project.properties["ANIMALSOUND_RELEASE_STORE_PASSWORD"] as String
-                keyAlias = project.properties["ANIMALSOUND_RELEASE_KEY_ALIAS"] as String
-                keyPassword = project.properties["ANIMALSOUND_RELEASE_KEY_PASSWORD"] as String
+                storeFile = file(f)
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
             }
         }
     }
