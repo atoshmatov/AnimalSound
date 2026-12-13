@@ -1,26 +1,94 @@
-# AnimalSound
+# 🐮 AnimalSound — Hayvonlar tovushi
 
-This is a Kotlin Multiplatform project targeting Android, iOS.
+Bolalar (1–3 yosh) uchun hayvon tovushlari ilovasi. Bola hayvon rasmiga bosadi, tovushini va nomini eshitadi, "Tovushni top" viktorinasida yulduzchalar yutadi.
+Kotlin Multiplatform + Compose Multiplatform: **Android** va **iOS**, bitta umumiy kod.
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS-blue)](#)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF)](#)
+[![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-1.13.0-4285F4)](#)
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+## Imkoniyatlar
 
-### Running the apps
+- **108 hayvon**, 10 toifa: Ferma, Uy hayvonlari, O'rmon, Savanna, Qushlar, Suv hayvonlari, Hasharotlar, Sudralib yuruvchilar, Sovuq o'lkalar, Tropik
+- Har hayvon uchun plastilin uslubidagi rasm, tovush va ovozda aytilgan nom
+- "Tovushni top" viktorinasi va yulduzchalar
+- 3 til: o'zbekcha, ruscha, inglizcha (ilova ichida almashtiriladi)
+- 100% bepul, reklamasiz, internetsiz ishlaydi, shaxsiy ma'lumot yig'ilmaydi
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+## Texnologiyalar
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+| Qatlam | Tanlov |
+|---|---|
+| UI | Compose Multiplatform 1.13.0 (Compose Resources) |
+| Arxitektura | MVI (State / Intent / Effect), `ViewModel` |
+| Navigatsiya | Navigation Compose 2.10.0, type-safe (`@Serializable` route'lar) |
+| DI | Koin 4.2.2 |
+| Saqlash | multiplatform-settings |
+| Audio | Android: SoundPool + TTS; iOS: AVAudioPlayer + AVSpeechSynthesizer |
+| Build | Gradle (AGP 9.3.1), Kotlin 2.5.0 |
 
----
+## Loyiha tuzilishi
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+```
+androidApp/   Android kirish nuqtasi (manifest, ikonka, reliz imzosi)
+iosApp/       iOS kirish nuqtasi (SwiftUI wrapper, Xcode loyihasi)
+shared/       Umumiy kod: commonMain, androidMain, iosMain, composeResources
+  └ feature/  home, animals, detail, quiz, settings, splash
+  └ core/     audio, ui (Clay dizayn tizimi), storage, i18n
+store/        Google Play materiallari: listing matnlari, ikonka, skrinshotlar, maxfiylik siyosati
+docs/         Arxitektura, reliz qo'llanmasi, Play Console ro'yxati, litsenziyalar
+tools/        Kontent yaratish skriptlari (rasm, tovush, nom ovozi)
+```
+
+Batafsil: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Ishga tushirish
+
+Talablar: JDK 17+ (Android Studio JBR), Android Studio (yoki IntelliJ), iOS uchun Xcode va macOS.
+
+**Android**
+```bash
+./gradlew :androidApp:installDebug
+```
+
+**iOS**
+```bash
+open iosApp/iosApp.xcodeproj   # Xcode'da qurilma yoki simulyatorni tanlab Run
+```
+Haqiqiy qurilmada Xcode'da o'zingizning Team ID'ingizni tanlang.
+
+**Testlar**
+```bash
+./gradlew :shared:testAndroidHostTest
+```
+
+## Reliz (Android)
+
+Imzo ma'lumotlari repoda saqlanmaydi. `~/.gradle/gradle.properties` ga qo'shing:
+
+```properties
+ANIMALSOUND_RELEASE_STORE_FILE=/yo'l/animalsound-upload.jks
+ANIMALSOUND_RELEASE_STORE_PASSWORD=...
+ANIMALSOUND_RELEASE_KEY_ALIAS=...
+ANIMALSOUND_RELEASE_KEY_PASSWORD=...
+```
+
+Keyin:
+```bash
+./gradlew :androidApp:bundleRelease
+# natija: androidApp/build/outputs/bundle/release/androidApp-release.aab
+```
+Har yangi yuklashdan oldin `androidApp/build.gradle.kts` da `versionCode` ni oshiring.
+To'liq qadamlar: [docs/RELEASE_ANDROID.md](docs/RELEASE_ANDROID.md), [docs/PLAY_CONSOLE_CHECKLIST.md](docs/PLAY_CONSOLE_CHECKLIST.md).
+
+## Maxfiylik
+
+Ilova hech qanday shaxsiy ma'lumot yig'maydi. [Maxfiylik siyosati](https://atoshmatov.github.io/AnimalSound/).
+
+## Kontent va litsenziyalar
+
+Rasmlar va tovushlar sun'iy intellekt yordamida yaratilgan. Manbalar va litsenziyalar: [docs/CONTENT_LICENSES.md](docs/CONTENT_LICENSES.md).
+
+## Muallif
+
+Alimardon Toshmatov
