@@ -17,9 +17,8 @@ Play Console'dagi "Ads" deklaratsiyasi yangilanadi. Store matnlari/kontent reyti
 
 ## 2. Imzo (upload key, Play App Signing)
 - Play App Signing ishlatiladi: Google ilovani o'z **app signing key**i bilan imzolaydi; biz faqat **upload key** bilan yuklaymiz.
-- Upload keystore: `~/.android-keystores/animalsound/animalsound-upload.jks` (RSA 4096, ~27 yil, alias `animalsound-upload`).
-- Parollar: faqat `~/.android-keystores/animalsound/keystore.properties` (chmod 600). Repo'ga, chatga, CI loglariga yozilmaydi.
-- Gradle `keystore.properties`ni shu tartibda qidiradi: `-PanimalsoundKeystoreProperties=<yo'l>` → `androidApp/keystore.properties` → `~/.android-keystores/animalsound/keystore.properties`.
+- Upload keystore: `~/Documents/Keystores/animalsound-upload.jks` (RSA 4096, ~27 yil, alias `animalsound-upload`).
+- Parollar va yo'l: `~/.gradle/gradle.properties` (`ANIMALSOUND_RELEASE_*`). Repo'ga yozilmaydi.
   Topilmasa release **imzosiz** yig'iladi va build logida `WARNING: keystore.properties topilmadi` chiqadi.
 - Namuna: `androidApp/keystore.properties.example`.
 - **ZAXIRA:** `.jks` + `keystore.properties`ni parol menejeri / shifrlangan zaxiraga nusxalang. Upload key yo'qolsa,
@@ -35,7 +34,7 @@ Lokal smoke test (ixtiyoriy, bundletool kerak: `brew install bundletool`):
 ```bash
 bundletool build-apks --bundle=androidApp/build/outputs/bundle/release/androidApp-release.aab \
   --output=/tmp/animalsound.apks --mode=universal \
-  --ks=$HOME/.android-keystores/animalsound/animalsound-upload.jks --ks-key-alias=animalsound-upload
+  --ks=$HOME/Documents/Keystores/animalsound-upload.jks --ks-key-alias=animalsound-upload
 # parol so'raladi (keystore.properties dan oling, terminal tarixiga yozmang)
 bundletool install-apks --apks=/tmp/animalsound.apks
 ```
@@ -45,7 +44,7 @@ Tekshiring: ishga tushadi, rasmlar/tovushlar/nomlar o'qiladi (Compose Resources 
 1. **Ilova yaratish:** Play Console → Create app → nomi, default til, App / Free.
 2. **App signing:** birinchi AAB yuklanganda "Use Google-generated key" (Play App Signing) ni qabul qiling.
    Keyin Setup → App signing dan upload key sertifikati SHA-256 ni tekshiring
-   (`keytool -list -v -keystore ~/.android-keystores/animalsound/animalsound-upload.jks`).
+   (`keytool -list -v -keystore ~/Documents/Keystores/animalsound-upload.jks`).
 3. **Internal testing:** Testing → Internal testing → Create release → AAB yuklang → testerlar ro'yxati (email) → Rollout.
    Testerlar opt-in havolasi orqali Play'dan o'rnatadi.
 4. **App content:** Privacy policy URL, Ads = **No**, App access, Content rating anketasi, Target audience
