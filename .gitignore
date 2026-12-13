@@ -22,3 +22,6 @@ node_modules/
 keystore.properties
 *.jks
 *.keystore
+
+# Generated knowledge graph (lokal, commit qilinmaydi)
+graphify-out/
