@@ -15,7 +15,7 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "shared/src/commonMain/kotlin/uz/kidsbase/animalsound/feature/animals/data/AnimalCatalog.kt"
 OUT = ROOT / "shared/src/commonMain/composeResources/files/names"
-FFMPEG = "/Users/macbookpro/.local/bin/ffmpeg"
+FFMPEG = "ffmpeg"  # PATH dan
 
 MODEL = os.environ.get("EL_MODEL", "eleven_v3")
 VOICES = {  # til -> voice_id (hisobda ishlaydigan ovozlar)

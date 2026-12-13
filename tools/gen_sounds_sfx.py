@@ -7,7 +7,7 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 CAT = ROOT / "shared/src/commonMain/kotlin/uz/kidsbase/animalsound/feature/animals/data/AnimalCatalog.kt"
 OUT = ROOT / "shared/src/commonMain/composeResources/files/animals"
-FFMPEG = "/Users/macbookpro/.local/bin/ffmpeg"
+FFMPEG = "ffmpeg"  # PATH dan
 src = CAT.read_text(encoding="utf-8")
 rows = re.findall(r'Row\("([^"]+)",\s*"[^"]*",\s*"[^"]*",\s*"[^"]*",\s*"([^"]*)"', src)
 def go(row, key):
