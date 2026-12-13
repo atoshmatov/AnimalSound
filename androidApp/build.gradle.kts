@@ -1,4 +1,3 @@
-import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -21,26 +20,6 @@ dependencies {
     debugImplementation(libs.compose.uiTooling)
 }
 
-/**
- * Release imzo (Play App Signing uchun UPLOAD key). Fayl repo'ga kirmaydi.
- * Qidirish tartibi: -PanimalsoundKeystoreProperties=<yo'l> | androidApp/keystore.properties |
- * ~/.android-keystores/animalsound/keystore.properties. Namuna: keystore.properties.example.
- */
-val keystorePropertiesFile: File? = listOfNotNull(
-    providers.gradleProperty("animalsoundKeystoreProperties").orNull?.let(::file),
-    file("keystore.properties"),
-    File(System.getProperty("user.home"), ".android-keystores/animalsound/keystore.properties"),
-).firstOrNull { it.isFile }
-val keystoreProperties: Properties? = keystorePropertiesFile?.let { f ->
-    Properties().apply { f.inputStream().use(::load) }
-}
-if (keystoreProperties == null) {
-    logger.warn(
-        "WARNING: keystore.properties topilmadi — release build IMZOSIZ yig'iladi (Play'ga yuklab bo'lmaydi). " +
-            "Qarang: androidApp/keystore.properties.example, docs/RELEASE_ANDROID.md",
-    )
-}
-
 android {
     namespace = "uz.kidsbase.animalsound"
     compileSdk {
@@ -53,19 +32,17 @@ android {
         applicationId = "uz.kidsbase.animalsound"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
     signingConfigs {
-        if (keystoreProperties != null) {
+        // Maxfiy qiymatlar ~/.gradle/gradle.properties da (repo'ga kirmaydi); yo'q bo'lsa release imzosiz yig'iladi.
+        project.properties["ANIMALSOUND_RELEASE_STORE_FILE"]?.let { f ->
             create("release") {
-                val storePath = keystoreProperties.getProperty("storeFile")
-                    ?: error("keystore.properties: storeFile yo'q")
-                // Nisbiy yo'l keystore.properties joylashgan papkaga nisbatan.
-                storeFile = File(storePath).let { if (it.isAbsolute) it else File(keystorePropertiesFile!!.parentFile, storePath) }
-                storePassword = keystoreProperties.getProperty("storePassword")
-                keyAlias = keystoreProperties.getProperty("keyAlias")
-                keyPassword = keystoreProperties.getProperty("keyPassword")
+                storeFile = file(f as String)
+                storePassword = project.properties["ANIMALSOUND_RELEASE_STORE_PASSWORD"] as String
+                keyAlias = project.properties["ANIMALSOUND_RELEASE_KEY_ALIAS"] as String
+                keyPassword = project.properties["ANIMALSOUND_RELEASE_KEY_PASSWORD"] as String
             }
         }
     }
