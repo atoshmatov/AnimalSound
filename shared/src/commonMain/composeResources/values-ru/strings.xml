@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Звуки животных</string>
+    <string name="home_title">Животные</string>
+    <string name="quiz_title">Кто это?</string>
+    <string name="quiz_correct">Молодец!</string>
+    <string name="quiz_wrong">Попробуй ещё</string>
+    <string name="quiz_no_sound">Звук скоро появится</string>
+    <string name="settings_title">Настройки</string>
+    <string name="language">Язык</string>
+    <string name="volume">Громкость</string>
+    <string name="audio_mode">Режим озвучки</string>
+    <string name="audio_mode_name">Название</string>
+    <string name="audio_mode_name_sound">Название + звук</string>
+    <string name="audio_mode_sound">Звук</string>
+    <string name="gate_title">Для взрослых</string>
+    <string name="gate_question">%1$d + %2$d = ?</string>
+    <string name="gate_wrong">Неверно, попробуйте снова</string>
+    <string name="gate_ok">Подтвердить</string>
+    <string name="gate_cancel">Отмена</string>
+    <string name="cd_back">Назад</string>
+    <string name="cd_next">Далее</string>
+    <string name="cd_prev">Назад</string>
+    <string name="cd_settings">Настройки</string>
+    <string name="cd_quiz">Игра «Кто это?»</string>
+    <string name="cd_replay">Послушать ещё раз</string>
+    <string name="all_categories">Все</string>
+    <string name="category_count">%1$s · %2$d животных</string>
+    <string name="quiz_mixed">Вперемешку</string>
+    <string name="quiz_kind_sound">Угадай звук</string>
+    <string name="quiz_kind_name">Угадай название</string>
+    <string name="animal_btn_sound">Звук</string>
+    <string name="animal_btn_name">Имя</string>
+    <string name="cd_animal_btn_sound">Послушать звук животного</string>
+    <string name="cd_animal_btn_name">Послушать имя животного</string>
+</resources>

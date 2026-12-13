@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hayvonlar tovushi</string>
+    <string name="home_title">Hayvonlar</string>
+    <string name="quiz_title">Kim bu?</string>
+    <string name="quiz_correct">Barakalla!</string>
+    <string name="quiz_wrong">Yana urinib koʻr</string>
+    <string name="quiz_no_sound">Tovush tez orada qoʻshiladi</string>
+    <string name="settings_title">Sozlamalar</string>
+    <string name="language">Til</string>
+    <string name="volume">Ovoz</string>
+    <string name="audio_mode">Ovoz rejimi</string>
+    <string name="audio_mode_name">Nom</string>
+    <string name="audio_mode_name_sound">Nom + tovush</string>
+    <string name="audio_mode_sound">Tovush</string>
+    <string name="gate_title">Kattalar uchun</string>
+    <string name="gate_question">%1$d + %2$d = ?</string>
+    <string name="gate_wrong">Notoʻgʻri, qayta urinib koʻring</string>
+    <string name="gate_ok">Tasdiqlash</string>
+    <string name="gate_cancel">Bekor qilish</string>
+    <string name="cd_back">Orqaga</string>
+    <string name="cd_next">Keyingisi</string>
+    <string name="cd_prev">Oldingisi</string>
+    <string name="cd_settings">Sozlamalar</string>
+    <string name="cd_quiz">Kim bu? oʻyini</string>
+    <string name="cd_replay">Tovushni qayta eshitish</string>
+    <string name="all_categories">Hammasi</string>
+    <string name="category_count">%1$s · %2$d ta hayvon</string>
+    <string name="quiz_mixed">Aralash</string>
+    <string name="quiz_kind_sound">Tovushni top</string>
+    <string name="quiz_kind_name">Nomni top</string>
+    <string name="animal_btn_sound">Ovozi</string>
+    <string name="animal_btn_name">Nomi</string>
+    <string name="cd_animal_btn_sound">Hayvon ovozini eshittirish</string>
+    <string name="cd_animal_btn_name">Hayvon nomini eshittirish</string>
+</resources>

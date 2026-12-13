@@ -1,0 +1,4 @@
+<resources>
+    <!-- Default (en). Lokalizatsiya: values-uz, values-ru. -->
+    <string name="app_name">Animal Sounds for Kids</string>
+</resources>
