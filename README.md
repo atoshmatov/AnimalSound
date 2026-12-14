@@ -30,14 +30,12 @@ Kotlin Multiplatform + Compose Multiplatform: **Android** va **iOS**, bitta umum
 ## Loyiha tuzilishi
 
 ```
-androidApp/   Android kirish nuqtasi (manifest, ikonka, reliz imzosi)
+androidApp/   Android kirish nuqtasi
 iosApp/       iOS kirish nuqtasi (SwiftUI wrapper, Xcode loyihasi)
 shared/       Umumiy kod: commonMain, androidMain, iosMain, composeResources
   └ feature/  home, animals, detail, quiz, settings, splash
   └ core/     audio, ui (Clay dizayn tizimi), storage, i18n
-store/        Google Play materiallari: listing matnlari, ikonka, skrinshotlar, maxfiylik siyosati
-docs/         Arxitektura, reliz qo'llanmasi, Play Console ro'yxati, litsenziyalar
-tools/        Kontent yaratish skriptlari (rasm, tovush, nom ovozi)
+docs/         Arxitektura va kontent litsenziyalari
 ```
 
 Batafsil: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -61,25 +59,6 @@ Haqiqiy qurilmada Xcode'da o'zingizning Team ID'ingizni tanlang.
 ```bash
 ./gradlew :shared:testAndroidHostTest
 ```
-
-## Reliz (Android)
-
-Imzo ma'lumotlari repoda saqlanmaydi. `~/.gradle/gradle.properties` ga qo'shing:
-
-```properties
-ANIMALSOUND_RELEASE_STORE_FILE=/yo'l/animalsound-upload.jks
-ANIMALSOUND_RELEASE_STORE_PASSWORD=...
-ANIMALSOUND_RELEASE_KEY_ALIAS=...
-ANIMALSOUND_RELEASE_KEY_PASSWORD=...
-```
-
-Keyin:
-```bash
-./gradlew :androidApp:bundleRelease
-# natija: androidApp/build/outputs/bundle/release/androidApp-release.aab
-```
-Har yangi yuklashdan oldin `androidApp/build.gradle.kts` da `versionCode` ni oshiring.
-To'liq qadamlar: [docs/RELEASE_ANDROID.md](docs/RELEASE_ANDROID.md), [docs/PLAY_CONSOLE_CHECKLIST.md](docs/PLAY_CONSOLE_CHECKLIST.md).
 
 ## Maxfiylik
 
